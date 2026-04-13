@@ -1,0 +1,55 @@
+Here are the details extracted exactly as printed from the invoice:
+
+---
+### **Vendor Information**
+- **Name:** East Repair Inc.
+- **Address:** 1912 Harvest Lane, New York, NY 12210
+
+*(Note: Phone number, email, or other contact details are not visible on the invoice.)*
+
+---
+
+### **Billing and Shipping Information**
+- **Billed To:**
+  - **Name:** John Smith
+  - **Address:** 2 Court Square, New York, NY 12210
+
+- **Ship To:**
+  - **Name:** John Smith
+  - **Address:** 3787 Pineview Drive, Cambridge, MA 12210
+
+---
+
+### **Invoice Details**
+- **Invoice Number:** US-001
+- **Invoice Date:** 11/02/2019
+- **Purchase Order (P.O.) Number:** 2312/2019
+- **Due Date:** 26/02/2019
+- **Currency:** USD
+
+---
+
+### **Line Items**
+| QTY | Description               | Unit Price | Amount |
+|-----|---------------------------|------------|--------|
+| 1   | Front and rear brake cables | 100.00     | 100.00 |
+| 2   | New set of pedal arms      | 15.00      | 30.00  |
+| 3   | Labor 3hrs                 | 5.00       | 15.00  |
+
+---
+
+### **Financial Summary**
+- **Subtotal:** 145.00
+- **Sales Tax (6.25%):** 9.06
+- **Total:** $154.06
+
+*(Note: Discount and shipping costs are not mentioned on the invoice.)*
+
+---
+
+### **Payment and Notes**
+- **Terms & Conditions:**
+  - Payment is due within 15 days
+  - Please make checks payable to: East Repair Inc.
+
+---

@@ -1,0 +1,58 @@
+{
+    "vendor": {
+        "name": "East Repair Inc.",
+        "address": [
+            1912 Harvest Lane,
+            New York, NY 12210
+        ],
+        "phone": null,
+        "email": null
+    },
+    "bill_to": {
+        "name": "John Smith",
+        "address": [
+            2 Court Square,
+            New York, NY 12210
+        ],
+        "phone": null,
+        "email": null
+    },
+    "invoice_details": {
+        "invoice_number": "US-001",
+        "invoice_date": "11/02/2019",
+        "due_date": "26/02/2019",
+        "currency": "$"
+    },
+    "line_items": [
+        {
+            "description": "Front and rear trailable cables",
+            "quantity": 1,
+            "unit_price": "100.00",
+            "total": "100.00"
+        },
+        {
+            "description": "New set of pedal arms",
+            "quantity": 2,
+            "unit_price": "15.00",
+            "total": "30.00"
+        },
+        {
+            "description": "Labor 3hrs",
+            "quantity": 3,
+            "unit_price": "5.00",
+            "total": "15.00"
+        }
+    ],
+    "summary": {
+        "subtotal": "145.00",
+        "tax_amount": "9.06",
+        "grand_total": "$154.06"
+    },
+    "payment_info": {
+        "method": null,
+        "notes": [
+            "Payment is due within 15 days.",
+            "Please make checks payable to: East Repair Inc."
+        ]
+    }
+}

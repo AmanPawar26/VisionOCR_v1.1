@@ -1,0 +1,129 @@
+.uiv-row {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .uiv-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.uiv-card {
+  background: var(--id-surface);
+  border: 1px solid var(--id-border);
+  border-radius: var(--id-radius);
+  box-shadow: var(--id-shadow);
+  padding: 20px 22px;
+}
+
+.uiv-card-title {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--id-text);
+}
+
+.uiv-field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--id-text-subtle);
+  margin-bottom: 8px;
+}
+
+.uiv-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--id-border);
+  border-radius: 8px;
+  background: #f9fafb;
+  color: var(--id-text);
+}
+
+.uiv-select:focus {
+  outline: 2px solid var(--id-blue-soft);
+  border-color: var(--id-blue);
+}
+
+.uiv-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--id-border);
+}
+
+.uiv-toggle-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--id-text-muted);
+}
+
+.uiv-toggle {
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  background: #d1d5db;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.uiv-toggle.on {
+  background: var(--id-blue);
+}
+
+.uiv-toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+
+.uiv-toggle.on::after {
+  transform: translateX(22px);
+}
+
+.uiv-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uiv-btn-outline {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--id-border);
+  background: var(--id-surface);
+  color: var(--id-text);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.uiv-btn-outline:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.uiv-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--id-text-muted);
+}

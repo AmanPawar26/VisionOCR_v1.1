@@ -1,0 +1,148 @@
+.res-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.res-search {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+
+.res-search input {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border: 1px solid var(--id-border);
+  border-radius: 8px;
+  background: var(--id-surface);
+}
+
+.res-search span {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--id-text-subtle);
+  font-size: 13px;
+}
+
+.res-select {
+  padding: 9px 12px;
+  border: 1px solid var(--id-border);
+  border-radius: 8px;
+  background: var(--id-surface);
+  font-size: 13px;
+  color: var(--id-text);
+}
+
+.res-export {
+  margin-left: auto;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--id-border);
+  background: var(--id-surface);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.res-export:hover {
+  background: #f9fafb;
+}
+
+.res-table-wrap {
+  background: var(--id-surface);
+  border: 1px solid var(--id-border);
+  border-radius: var(--id-radius);
+  overflow: hidden;
+  box-shadow: var(--id-shadow);
+}
+
+.res-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.res-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--id-text-subtle);
+  background: #fafafa;
+  border-bottom: 1px solid var(--id-border);
+}
+
+.res-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--id-border);
+}
+
+.res-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.res-table tbody tr:hover td {
+  background: var(--id-blue-soft);
+}
+
+.res-ocr-fast {
+  color: var(--id-success);
+  font-weight: 600;
+}
+
+.res-ocr-mid {
+  color: var(--id-warning);
+  font-weight: 600;
+}
+
+.res-ocr-slow {
+  color: var(--id-danger);
+  font-weight: 600;
+}
+
+.res-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.res-pill.synced {
+  background: var(--id-success-soft);
+  color: var(--id-success);
+}
+
+.res-pill.extracted {
+  background: var(--id-blue-soft);
+  color: var(--id-blue);
+}
+
+.res-pill.failed {
+  background: var(--id-danger-soft);
+  color: var(--id-danger);
+}
+
+.res-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.res-actions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--id-text-muted);
+  padding: 4px;
+  font-size: 14px;
+}
+
+.res-actions button:hover {
+  color: var(--id-blue);
+}

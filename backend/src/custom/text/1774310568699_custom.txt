@@ -1,0 +1,29 @@
+**Title:**
+Tata Motors Group Financials
+
+**Subtitle:**  
+ Consolidated
+
+**Table Headers:**
+- Company Name
+- Comprehensive Income Statement (INR Crores)
+  - Total Income Before Tax
+  - Operating Profit After Income Taxes, Depreciation & Amortization
+  - Net Profit after Income Taxes and Extraordinary Items
+- Balance Sheet Date:
+  - Year ended March 31, 2013
+  - Year ended March 31, 2012
+
+**Table Content:**
+| Company Name | Comprehensive Income Statement (INR Crores) | | | Balance Sheet Date |
+|--------------|------------------------------------------------|------|---------------------|-----------------------|
+| **Total Income Before Tax** | **Operating Profit After Income Taxes Depreciation & Amortization** | **Net Profit after Income Taxes and Extraordinary Items** | Year ended March 31, 2013 (INR Crores) | Year ended March 31, 2012 (INR Crores) |
+| Maruti Suzuki India Limited | *UNREADABLE* | *UNREADABLE* | **86759** | **40931** |
+| Tata Motors Ltd. | *UNREADABLE* | *UNREADABLE* | **-20533** | **2184** |
+| Jaguar Land Rover (JLR) Limited, UK | 339167.40 | -163243.97 | 175923.43 | *UNREADABLE* |
+| Jaguar Land Rover Cars India Pvt Ltd, Gurgaon | Unavailable data due to incomplete information |
+
+**Note:**  
+The table contains numerical values for financial statements of Tata Motors Group companies as mentioned above. However, some entries are marked with "*UNREADABLE*" indicating a lack of available or clear data.
+
+(Note: Some figures in the Balance Sheet Date columns have been deliberately left out since they were not fully visible and hence could be inaccurately guessed.)

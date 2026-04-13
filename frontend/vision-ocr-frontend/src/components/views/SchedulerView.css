@@ -1,0 +1,130 @@
+.sch-card {
+  background: var(--id-surface);
+  border: 1px solid var(--id-border);
+  border-radius: var(--id-radius);
+  box-shadow: var(--id-shadow);
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.sch-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--id-border);
+  width: fit-content;
+}
+
+.sch-tab {
+  padding: 10px 20px;
+  border: none;
+  background: #f9fafb;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--id-text-muted);
+  cursor: pointer;
+}
+
+.sch-tab + .sch-tab {
+  border-left: 1px solid var(--id-border);
+}
+
+.sch-tab.active {
+  background: var(--id-blue);
+  color: #fff;
+}
+
+.sch-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--id-text-subtle);
+  margin-bottom: 10px;
+}
+
+.sch-radio-list {
+  border: 1px solid var(--id-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sch-radio-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--id-border);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.sch-radio-row:last-child {
+  border-bottom: none;
+}
+
+.sch-radio-row input {
+  accent-color: var(--id-blue);
+}
+
+.sch-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.sch-table-wrap {
+  overflow-x: auto;
+}
+
+.sch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sch-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--id-text-subtle);
+  border-bottom: 1px solid var(--id-border);
+}
+
+.sch-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--id-border);
+}
+
+.sch-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sch-status-active {
+  color: var(--id-success);
+  font-weight: 600;
+}
+
+.sch-status-paused {
+  color: #ca8a04;
+  font-weight: 600;
+}
+
+.sch-actions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--id-text-muted);
+  padding: 4px 6px;
+  font-size: 14px;
+}
+
+.sch-actions button:hover {
+  color: var(--id-text);
+}

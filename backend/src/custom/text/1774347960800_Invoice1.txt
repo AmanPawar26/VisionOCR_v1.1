@@ -1,0 +1,53 @@
+Title: INVOICE
+
+Vendor Information:
+East Repair Inc.
+1912 Harvest Lane
+New York, NY 12210
+
+Bill To:
+John Smith
+2 Court Square
+3787 Pineview Drive
+New York, New York 12210
+
+Ship To:
+John Smith
+3787 Pineview Drive
+Cambridge, MA 12210
+
+Invoice Information:
+INVOICE #
+US-001
+INVOICE DATE
+11/02/2019
+P.O.#
+2312/2019
+DUE DATE
+26/02/2019
+
+Line Items:
+
+| QTY | DESCRIPTION                     | UNIT PRICE  | AMOUNT |
+|-----|---------------------------------|-------------|--------|
+| 1   | Front and rear tractive cables    | $100.00     | $100.00|
+| 2   | New set of pedal arms            | $5.00       | $30.00 |
+| 3   | Labor 3hrs                      |             |        |
+
+Subtotal:
+$145.06
+
+Sales Tax (6.25%):
+9.06
+TOTAL:
+$154.06
+
+Payment Information:
+
+TERMS & CONDITIONS
+
+Payment is due within 15 days.
+
+Please make checks payable to: East Repair Inc.
+
+Thank you

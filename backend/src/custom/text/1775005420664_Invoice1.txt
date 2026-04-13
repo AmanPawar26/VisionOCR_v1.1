@@ -1,0 +1,70 @@
+Vendor Name:
+East Repair Inc.
+
+Vendor Address:
+1912 Harvest Lane
+New York, NY 12210
+
+Vendor Phone/Email:
+(Not provided)
+
+Billed To Name:
+John Smith
+
+Billed To Address:
+2 Court Square
+New York, NY 12210
+
+Ship To Name:
+John Smith
+
+Ship To Address:
+3787 Pineview Drive
+Cambridge, MA 12210
+
+Invoice Number:
+US-001
+
+Invoice Date:
+11/02/2019
+
+P.O.#:
+2312/2019
+
+Due Date:
+26/02/2019
+
+Currency:
+USD
+
+Line Items:
+Qty: 1
+Description: Front and rear brake cables
+Unit Price: 100.00
+Amount: 100.00
+
+Qty: 2
+Description: New set of pedal arms
+Unit Price: 15.00
+Amount: 30.00
+
+Qty: 3
+Description: Labor 3hrs
+Unit Price: 5.00
+Amount: 15.00
+
+Subtotal:
+145.00
+
+Sales Tax (6.25%):
+9.06
+
+Grand Total:
+154.06
+
+Payment Method:
+(Not explicitly stated, but checks are mentioned)
+
+Notes:
+Payment is due within 15 days
+Please make checks payable to: East Repair Inc.

@@ -1,0 +1,39 @@
+**Header:**
+- Zumper logo with tagline "zumper" and search icon
+
+**Title:**
+5478 Carlson Drive Apartments
+
+**Subtitle:**
+5478 Carlson Drive #21, Sacramento, CA 95819, USA | 3.8 Very Good
+
+**Right Sidebar:**
+
+- **Search Filters:** 
+  - Monthly Rent
+  - Beds
+  - Baths
+  - Sqft
+  - Studio apartments (selected)
+  - 1 Bath selected
+  - 2 Photos displayed with options to view more
+
+- **Tour Availability Box:** "Check availability" button, Tour Date Selection for Thursdays and Fridays.
+
+**Main Content:**
+- Image of the apartment building.
+- Address information:
+  - Street address: 5478 Carlson Drive #21
+  - City and state: Sacramento, CA
+  - Zip code: 95819, USA
+
+**Right Sidebar (continued):**
+
+- **Monthly Rent:** $1,295
+- **Bed/Bath/Studio Availability:** Shows a breakdown of available units based on the selected filter.
+- **Images Displayed:** Thumbnails of photos with "Request tour" button.
+
+**Footer:**
+By clicking “Accept All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, analyze website usage, and assist in our marketing efforts. Under certain privacy laws, our use of some cookies may be considered a “sale,” sharing for behavioral advertising, or targeted advertising”. You can opt-out by clicking "Customize Settings" and following the instructions on that page. For more info, see our Privacy Policy.
+
+**Powered by:** Zumper AI

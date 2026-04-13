@@ -1,0 +1,148 @@
+.logs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.logs-search {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+
+.logs-search input {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border: 1px solid var(--id-border);
+  border-radius: 8px;
+  background: var(--id-surface);
+}
+
+.logs-search span {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--id-text-subtle);
+}
+
+.logs-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.logs-btn {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--id-border);
+  background: var(--id-surface);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.logs-btn:hover {
+  background: #f9fafb;
+}
+
+.logs-btn.danger {
+  border-color: #fecaca;
+  color: var(--id-danger);
+  background: #fff;
+}
+
+.logs-card {
+  background: var(--id-surface);
+  border: 1px solid var(--id-border);
+  border-radius: var(--id-radius);
+  box-shadow: var(--id-shadow);
+  overflow: hidden;
+}
+
+.logs-title {
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--id-border);
+}
+
+.logs-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--id-border);
+  align-items: start;
+}
+
+.logs-row:last-child {
+  border-bottom: none;
+}
+
+.logs-row:hover {
+  background: #fafafa;
+}
+
+.logs-time {
+  font-size: 12px;
+  color: var(--id-text-subtle);
+  margin: 0 0 6px;
+}
+
+.logs-file {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--id-blue);
+  font-size: 14px;
+}
+
+.logs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.logs-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.logs-tag.success {
+  background: var(--id-success-soft);
+  color: var(--id-success);
+}
+
+.logs-tag.failed {
+  background: var(--id-danger-soft);
+  color: var(--id-danger);
+}
+
+.logs-tag.processing {
+  background: var(--id-warning-soft);
+  color: #854d0e;
+}
+
+.logs-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--id-text-muted);
+}
+
+.logs-meta {
+  text-align: right;
+  font-size: 12px;
+  color: var(--id-text-muted);
+}
+
+.logs-chevron {
+  margin-top: 8px;
+  color: var(--id-text-subtle);
+}

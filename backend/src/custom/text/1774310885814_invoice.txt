@@ -1,0 +1,58 @@
+{
+  "vendor": {
+    "name": "3 Star Repair Inc.",
+    "address": [
+      "P.O Box-106",
+      "+245-789-1567"
+    ],
+    "phone": "[UNREADABLE]",
+    "email": "[UNREADABLE]"
+  },
+  "bill_to": {
+    "name": "Marceline Anderson",
+    "address": [
+      "P.O Box -203-456-89010",
+      "+245-789-1567"
+    ],
+    "phone": "[UNREADABLE]",
+    "email": "[UNREADABLE]"
+  },
+  "invoice_details": {
+    "invoice_number": "mem001",
+    "invoice_date": "Jan.03/2023",
+    "due_date": "Jan.16/2023",
+    "currency": "$"
+  },
+  "line_items": [
+    {
+      "description": "Front and Rear Floor Cables",
+      "quantity": "1",
+      "unit_price": "$120",
+      "total": "$120"
+    },
+    {
+      "description": "New Set of Pedal Arms",
+      "quantity": "3",
+      "unit_price": "$95",
+      "total": "$285"
+    },
+    {
+      "description": "Labour - 3hours",
+      "quantity": "1",
+      "unit_price": "$40",
+      "total": "$40"
+    },
+    {
+      "description": "Chain",
+      "quantity": "1",
+      "unit_price": "$5.26",
+      "total": "$19.73"
+    }
+  ],
+  "summary": {
+    "subtotal": "$125",
+    "tax_amount": "$40",
+    "grand_total": "$185"
+  },
+  "payment_info": null
+}

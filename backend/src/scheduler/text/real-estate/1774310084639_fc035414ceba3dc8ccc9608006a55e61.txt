@@ -1,0 +1,49 @@
+**Header:**
+```
+COMPASS
+
+44126 Beaver Creek Dr
+California, MD 20619
+```
+
+**Navigation Menu:**
+```
+Overview | Location | Property Info | Property History | Public Records | Schools | Similar Homes |
+Buy | Rent | Sell | Compass Exclusives | New Development | Agents |
+```
+
+**Title Bar:**
+```
+Coming Soon
+```
+
+**Property Information Table:**
+```
+44126 Beaver Creek Dr
+
+California, MD 20619
+
+Price $532,000    Beds 4    Baths 2/7 Sq. Ft.
+
+Status Coming Soon
+Updated: 07/28/2020 at 06:11 PM
+MDSM2025618
+
+MLS #
+Days on Market Taxes HOA Fees Condo/Co-op Fees Compass Type MLS Type Year Built Lot Size County
+
+$3,937 / year $102 / month Residential / Fee Simple 2012 AC / SF St. Mary’s County
+```
+
+**Body Text:**
+```
+Welcome to this beautifully upgraded Elevation F Braddock model by Stanley Martin, perfectly situated on a spacious corner lot in the amenity-rich Wildwood community! This 4-bedroom, 3.5-bath home offers thoughtful updates and modern comfort. You’ll love the 2024 waterproof laminate plank flooring on the main-floor level and basement, stylish kitchen backsplash, and stainless steel appliances, including double ovens with a five-burner natural gas cooktop. Major systems are already taken care of...
+
+```
+
+**Menu Options:**
+```
+< | View All | Map | Street View
+```
+
+(Note: The text continues beyond what is shown in the screenshot but has been cut off.)

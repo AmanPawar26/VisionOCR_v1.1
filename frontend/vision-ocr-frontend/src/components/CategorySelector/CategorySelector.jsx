@@ -4,7 +4,7 @@ export function CategorySelector({ value, onChange }) {
   const categories = [
     { id: "default", label: "Default" },
     { id: "real-estate", label: "Real Estate" },
-    { id: "quiz-app", label: "Quiz App" },
+    { id: "invoice", label: "Invoice" },
   ]
 
   return (

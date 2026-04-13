@@ -6,8 +6,16 @@ import { saveAsTextFile } from "../services/textService.js";
 import { appendToCsv } from "../services/csvService.js";
 import { appendToGoogleSheet } from "../services/googleSheetService.js";
 import { getPromptByCategory } from "../services/promptService.js";
+import { createInvoiceRecord } from "../services/invoiceHistoryService.js";
 
 const BASE_DIR = path.resolve("src/uploads/scheduled");
+
+const syncToSheetsEnabled = (body) => {
+  const v = body?.syncToGoogleSheets;
+  if (v === undefined || v === null || v === "") return true;
+  const s = String(v).toLowerCase();
+  return s !== "false" && s !== "0" && s !== "off";
+};
 
 // 📤 Upload + schedule a file
 export const uploadAndScheduleFile = async (req, res) => {
@@ -18,9 +26,10 @@ export const uploadAndScheduleFile = async (req, res) => {
     const categoryDir = path.join(BASE_DIR, category);
     await fs.ensureDir(categoryDir);
 
-    // 🧹 Clean out old files from this category folder before scheduling a new one
+    // 🧹 Clean out old upload files (keep dotfiles like sync preference)
     const oldFiles = await fs.readdir(categoryDir);
     for (const old of oldFiles) {
+      if (old.startsWith(".")) continue;
       await fs.remove(path.join(categoryDir, old));
     }
 
@@ -29,6 +38,13 @@ export const uploadAndScheduleFile = async (req, res) => {
     if (req.file.path !== targetPath) {
       await fs.move(req.file.path, targetPath, { overwrite: true });
     }
+
+    const sheetSync = syncToSheetsEnabled(req.body);
+    await fs.writeFile(
+      path.join(categoryDir, ".sync-to-sheets"),
+      sheetSync ? "true" : "false",
+      "utf8"
+    );
 
     console.log(`✅ File scheduled for OCR: ${req.file.filename} (${category})`);
 
@@ -83,6 +99,7 @@ export const startScheduledOCR = () => {
         console.log(`📂 Found ${files.length} file(s) in category: ${currentCategory}`);
 
         for (const file of files) {
+          if (file.startsWith(".")) continue;
           const filePath = path.join(categoryPath, file);
           const stats = await fs.stat(filePath);
           if (!stats.isFile()) continue;
@@ -93,11 +110,12 @@ export const startScheduledOCR = () => {
           const imageBase64 = imageBuffer.toString("base64");
           const prompt = getPromptByCategory(currentCategory);
 
+          const t0 = Date.now();
           const response = await fetch("http://localhost:11434/api/generate", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              model: "minicpm-v:8b",
+              model: "ministral-3:14b-cloud",
               prompt,
               images: [imageBase64],
               stream: false,
@@ -106,6 +124,7 @@ export const startScheduledOCR = () => {
 
           const data = await response.json();
           const extractedText = data?.response?.trim() || "No text found";
+          const ocrSeconds = (Date.now() - t0) / 1000;
 
           const textDir = path.resolve(`src/scheduler/text/${currentCategory}`);
           const csvDir = path.resolve(`src/scheduler/csv/${currentCategory}`);
@@ -115,11 +134,41 @@ export const startScheduledOCR = () => {
           const textPath = await saveAsTextFile(file, extractedText, textDir);
           const { csvPath, csvRow } = await appendToCsv(file, extractedText, csvDir);
 
+          let sheetSync = true;
+          try {
+            const prefPath = path.join(categoryPath, ".sync-to-sheets");
+            if (await fs.pathExists(prefPath)) {
+              const raw = (await fs.readFile(prefPath, "utf8")).trim().toLowerCase();
+              sheetSync = raw !== "false" && raw !== "0" && raw !== "off";
+            }
+          } catch {
+            sheetSync = true;
+          }
 
-          await appendToGoogleSheet({
-            timestamp: new Date().toISOString(),
-            filename: file,
-            text: extractedText,
+          if (sheetSync) {
+            await appendToGoogleSheet({
+              timestamp: new Date().toISOString(),
+              filename: file,
+              text: extractedText,
+            });
+          }
+
+          const schedStatus = sheetSync ? "Synced" : "Extracted";
+          createInvoiceRecord({
+            source: "scheduler",
+            category: currentCategory,
+            status: schedStatus,
+            sheetSynced: sheetSync,
+            fileOriginalName: file,
+            storedFile: null,
+            mimeType: null,
+            ocrSeconds,
+            invoiceNumber: null,
+            vendorName: null,
+            fullText: extractedText,
+            csvRow: csvRow,
+            preview: extractedText.slice(0, 500),
+            invoiceFormJson: null,
           });
 
           await fs.remove(filePath);

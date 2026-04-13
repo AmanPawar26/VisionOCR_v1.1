@@ -99,8 +99,16 @@ import { saveAsTextFile } from "../services/textService.js";
 import { appendToCsv } from "../services/csvService.js";
 import { appendToGoogleSheet } from "../services/googleSheetService.js";
 import { getPromptByCategory } from "../services/promptService.js";
+import { createInvoiceRecord } from "../services/invoiceHistoryService.js";
 
 const BASE_DIR = path.resolve("src/custom");
+
+const syncToSheetsEnabled = (body) => {
+  const v = body?.syncToGoogleSheets;
+  if (v === undefined || v === null || v === "") return true;
+  const s = String(v).toLowerCase();
+  return s !== "false" && s !== "0" && s !== "off";
+};
 
 export const processCustomPromptOCR = async (req, res) => {
   try {
@@ -129,19 +137,26 @@ export const processCustomPromptOCR = async (req, res) => {
     const imageBase64 = imageBuffer.toString("base64");
 
     // Build final prompt
+    // const categoryPrompt = getPromptByCategory(categoryName);
+    // const finalPrompt = prompt?.trim()
+    //   ? `${categoryPrompt}\n\nAdditional User Instruction:\n${prompt.trim()}`
+    //   : categoryPrompt;
+
     const categoryPrompt = getPromptByCategory(categoryName);
     const finalPrompt = prompt?.trim()
-      ? `${categoryPrompt}\n\nAdditional User Instruction:\n${prompt.trim()}`
-      : categoryPrompt;
+      ? prompt.trim()          // custom prompt typed → use it alone
+      : categoryPrompt;        // nothing typed → fall back to category prompt
+
 
     console.log("📝 Final Prompt Used:\n", finalPrompt);
 
+    const t0 = Date.now();
     // Send to MiniCPM
     const response = await fetch("http://localhost:11434/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "minicpm-v:8b",
+        model: "ministral-3:14b-cloud",
         prompt: finalPrompt,
         images: [imageBase64],
         stream: false,
@@ -150,17 +165,37 @@ export const processCustomPromptOCR = async (req, res) => {
 
     const data = await response.json();
     const extractedText = data?.response?.trim() || "No text found";
+    const ocrSeconds = (Date.now() - t0) / 1000;
 
     // Save text + CSV once (correct)
     const textFilePath = await saveAsTextFile(req.file.originalname, extractedText, textDir);
     const { csvPath, csvRow } = await appendToCsv(req.file.originalname, extractedText, csvDir);
 
+    const sheetSync = syncToSheetsEnabled(req.body);
+    if (sheetSync) {
+      await appendToGoogleSheet({
+        timestamp: new Date().toISOString(),
+        filename: req.file.originalname,
+        text: extractedText,
+      });
+    }
 
-    // Update sheet
-    await appendToGoogleSheet({
-      timestamp: new Date().toISOString(),
-      filename: req.file.originalname,
-      text: extractedText,
+    const status = sheetSync ? "Synced" : "Extracted";
+    const invoiceId = createInvoiceRecord({
+      source: "custom",
+      category: categoryName,
+      status,
+      sheetSynced: sheetSync,
+      fileOriginalName: req.file.originalname,
+      storedFile: null,
+      mimeType: req.file.mimetype || null,
+      ocrSeconds,
+      invoiceNumber: null,
+      vendorName: null,
+      fullText: extractedText,
+      csvRow: csvRow,
+      preview: extractedText.slice(0, 500),
+      invoiceFormJson: null,
     });
 
     // Remove uploaded temp file
@@ -173,6 +208,9 @@ export const processCustomPromptOCR = async (req, res) => {
       message: "Custom Prompt OCR completed",
       category: categoryName,
       file: req.file.originalname,
+      sheetSynced: sheetSync,
+      invoiceId,
+      ocrSeconds,
       results: {
         fullText: extractedText,
         preview: extractedText.slice(0, 500),
