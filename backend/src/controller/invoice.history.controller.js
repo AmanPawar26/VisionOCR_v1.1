@@ -126,7 +126,9 @@ export const getInvoiceFile = (req, res) => {
     res.setHeader("Content-Type", mime);
     res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
     res.sendFile(resolvedFile, (err) => {
-      if (err && !res.headersSent) res.status(500).end();
+      if (err && !res.headersSent) {
+        res.status(500).json({ success: false, error: err.message || "Failed to send file" });
+      }
     });
   } catch (e) {
     res.status(500).json({ success: false, error: e.message });

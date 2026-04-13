@@ -12,6 +12,28 @@ function apiUrl(path) {
   return `${API_ORIGIN}${p}`
 }
 
+/**
+ * Read JSON without calling `response.json()` (empty/HTML bodies cause "Unexpected end of JSON input").
+ * On HTTP error with valid JSON (e.g. `{ success: false, error }`), returns the object so callers can branch.
+ */
+async function readJsonResponse(response) {
+  const text = await response.text()
+  if (!text) {
+    if (!response.ok) {
+      throw new Error(`Request failed (${response.status}): empty response`)
+    }
+    return null
+  }
+  try {
+    return JSON.parse(text)
+  } catch {
+    if (!response.ok) {
+      throw new Error(`Server error (${response.status}): ${text.slice(0, 200)}`)
+    }
+    throw new Error("Invalid JSON from server")
+  }
+}
+
 /** Serve original upload for an invoice row (instant OCR only, while file still on disk). */
 export function getInvoiceFileUrl(invoiceId) {
   if (invoiceId == null || invoiceId === "") return ""
@@ -23,12 +45,12 @@ export async function fetchInvoices(limit = 200, q = "") {
   qs.set("limit", String(limit))
   if (q) qs.set("q", q)
   const response = await fetch(apiUrl(`/api/invoices?${qs}`))
-  return response.json()
+  return readJsonResponse(response)
 }
 
 export async function fetchInvoice(id) {
   const response = await fetch(apiUrl(`/api/invoices/${id}`))
-  return response.json()
+  return readJsonResponse(response)
 }
 
 export async function patchInvoice(id, body) {
@@ -37,12 +59,12 @@ export async function patchInvoice(id, body) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   })
-  return response.json()
+  return readJsonResponse(response)
 }
 
 export async function deleteInvoice(id) {
   const response = await fetch(apiUrl(`/api/invoices/${id}`), { method: "DELETE" })
-  return response.json()
+  return readJsonResponse(response)
 }
 
 export async function processInstantOCR({ file, prompt, category, syncToGoogleSheets = true }) {
@@ -57,7 +79,7 @@ export async function processInstantOCR({ file, prompt, category, syncToGoogleSh
     body: formData,
   })
 
-  return response.json()
+  return readJsonResponse(response)
 }
 
 // ⏳ Upload + schedule for automatic OCR
@@ -72,7 +94,7 @@ export async function scheduleFileForOCR({ file, category, syncToGoogleSheets = 
     body: formData,
   })
 
-  return response.json()
+  return readJsonResponse(response)
 }
 
 // ⭐ Custom Prompt OCR
@@ -88,5 +110,5 @@ export async function processCustomPromptOCR({ file, prompt, category, syncToGoo
     body: formData,
   })
 
-  return response.json()
+  return readJsonResponse(response)
 }

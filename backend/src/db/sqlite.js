@@ -29,8 +29,38 @@ db.exec(`
     preview TEXT,
     invoice_form_json TEXT
   );
-  CREATE INDEX IF NOT EXISTS idx_invoices_created_at ON invoices(created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_invoices_created_at ON invoices(created_at);
   CREATE INDEX IF NOT EXISTS idx_invoices_status ON invoices(status);
 `);
+
+/** Older DB files keep their original CREATE TABLE shape; align columns with current code. */
+function migrateInvoicesColumns() {
+  const row = db
+    .prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name='invoices'`)
+    .get();
+  if (!row) return;
+
+  const cols = new Set(db.prepare(`PRAGMA table_info(invoices)`).all().map((c) => c.name));
+  const add = (name, ddl) => {
+    if (cols.has(name)) return;
+    db.exec(`ALTER TABLE invoices ADD COLUMN ${name} ${ddl}`);
+    cols.add(name);
+  };
+
+  add("category", "TEXT");
+  add("sheet_synced", "INTEGER NOT NULL DEFAULT 1");
+  add("file_original_name", "TEXT");
+  add("stored_file", "TEXT");
+  add("mime_type", "TEXT");
+  add("ocr_seconds", "REAL");
+  add("invoice_number", "TEXT");
+  add("vendor_name", "TEXT");
+  add("full_text", "TEXT NOT NULL DEFAULT ''");
+  add("csv_row", "TEXT");
+  add("preview", "TEXT");
+  add("invoice_form_json", "TEXT");
+}
+
+migrateInvoicesColumns();
 
 export default db;

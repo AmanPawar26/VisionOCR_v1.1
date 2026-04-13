@@ -46,7 +46,21 @@ export const processInstantOCR = async (req, res) => {
       }),
     });
 
-    const data = await response.json();
+    const raw = await response.text();
+    let data = null;
+    if (raw) {
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        throw new Error(
+          `Ollama returned non-JSON (${response.status}): ${raw.slice(0, 200) || response.statusText}`
+        );
+      }
+    }
+    if (!response.ok) {
+      const detail = data?.error || raw?.slice(0, 200) || response.statusText;
+      throw new Error(`Ollama request failed (${response.status}): ${detail}`);
+    }
     const extractedText = data?.response?.trim() || "No text found";
     const ocrSeconds = (Date.now() - t0) / 1000;
 
